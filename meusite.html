@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Elements Pokémon</title>
+
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@300;400;500;600&display=swap');
+
+    :root {
+      --background: #10141f;
+      --background-light: #171d2b;
+      --card: #20283a;
+      --text: #f4f1ea;
+      --text-secondary: #aeb5c4;
+      --gold: #d7b56d;
+      --border: rgba(215, 181, 109, 0.35);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: "Poppins", sans-serif;
+      background:
+        radial-gradient(circle at top right, rgba(215, 181, 109, 0.12), transparent 30%),
+        var(--background);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    header {
+      min-height: 75vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 50px 20px;
+      background:
+        linear-gradient(rgba(16, 20, 31, 0.76), rgba(16, 20, 31, 0.95)),
+        radial-gradient(circle at center, #34405d, #10141f 70%);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hero {
+      max-width: 850px;
+    }
+
+    .badge {
+      display: inline-block;
+      color: var(--gold);
+      border: 1px solid var(--border);
+      border-radius: 30px;
+      padding: 8px 18px;
+      font-size: 0.78rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      margin-bottom: 25px;
+    }
+
+    h1 {
+      font-family: "Playfair Display", serif;
+      font-size: clamp(3.2rem, 9vw, 7rem);
+      line-height: 1;
+      color: var(--text);
+      letter-spacing: 3px;
+      margin-bottom: 24px;
+    }
+
+    h1 span {
+      color: var(--gold);
+    }
+
+    .hero p {
+      color: var(--text-secondary);
+      line-height: 1.8;
+      max-width: 650px;
+      margin: auto;
+      font-size: 1rem;
+    }
+
+    .hero-button {
+      display: inline-block;
+      margin-top: 35px;
+      padding: 13px 28px;
+      border-radius: 4px;
+      background: var(--gold);
+      color: #161616;
+      font-weight: 600;
+      text-decoration: none;
+      transition: 0.3s;
+    }
+
+    .hero-button:hover {
+      background: #f1d18b;
+      transform: translateY(-3px);
+    }
+
+    main {
+      width: min(1200px, 92%);
+      margin: auto;
+      padding: 70px 0;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 35px;
+    }
+
+    .section-title h2 {
+      font-family: "Playfair Display", serif;
+      color: var(--gold);
+      font-size: 2.4rem;
+      margin-bottom: 10px;
+    }
+
+    .section-title p {
+      color: var(--text-secondary);
+    }
+
+    .controls {
+      display: flex;
+      gap: 15px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-bottom: 35px;
+    }
+
+    .search {
+      width: min(350px, 100%);
+      padding: 14px 18px;
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      outline: none;
+      background: var(--background-light);
+      color: var(--text);
+      font-family: inherit;
+    }
+
+    .search::placeholder {
+      color: #81899a;
+    }
+
+    .filter {
+      padding: 13px 18px;
+      background: var(--background-light);
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      color: var(--text);
+      font-family: inherit;
+      cursor: pointer;
+      outline: none;
+    }
+
+    .types-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 22px;
+    }
+
+    .type-card {
+      background: linear-gradient(145deg, #252e43, #1a2130);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 10px;
+      padding: 25px;
+      transition: 0.3s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .type-card::before {
+      content: "";
+      position: absolute;
+      width: 100px;
+      height: 100px;
+      right: -40px;
+      top: -40px;
+      background: var(--type-color);
+      opacity: 0.15;
+      border-radius: 50%;
+    }
+
+    .type-card:hover {
+      transform: translateY(-7px);
+      border-color: var(--type-color);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+    }
+
+    .type-header {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      margin-bottom: 22px;
+    }
+
+    .type-icon {
+      width: 48px;
+      height: 48px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: var(--type-color);
+      font-size: 1.5rem;
+    }
+
+    .type-header h3 {
+      font-size: 1.3rem;
+      font-weight: 500;
+    }
+
+    .type-header small {
+      display: block;
+      color: var(--type-color);
+      margin-top: 3px;
+      font-size: 0.73rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .info {
+      margin-top: 14px;
+    }
+
+    .info h4 {
+      font-size: 0.78rem;
+      color: var(--gold);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 7px;
+    }
+
+    .info p {
+      color: var(--text-secondary);
+      font-size: 0.86rem;
+      line-height: 1.7;
+    }
+
+    .advantages {
+      color: #8ddca8 !important;
+    }
+
+    .disadvantages {
+      color: #ee9292 !important;
+    }
+
+    footer {
+      text-align: center;
+      padding: 30px 20px;
+      border-top: 1px solid var(--border);
+      color: var(--text-secondary);
+      font-size: 0.85rem;
+    }
+
+    footer span {
+      color: var(--gold);
+    }
+
+    .empty {
+      grid-column: 1 / -1;
+      text-align: center;
+      color: var(--text-secondary);
+      padding: 40px;
+    }
+
+    @media (max-width: 600px) {
+      header {
+        min-height: 65vh;
+      }
+
+      .hero p {
+        font-size: 0.9rem;
+      }
+
+      main {
+        padding: 50px 0;
+      }
+
+      .section-title h2 {
+        font-size: 2rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="hero">
+      <div class="badge">Guia dos elementos</div>
+
+      <h1>Elements <span>Pokémon</span></h1>
+
+      <p>
+        Descubra as vantagens e desvantagens de cada elemento Pokémon.
+        Explore os tipos, conheça suas características e monte estratégias
+        mais inteligentes para suas batalhas.
+      </p>
+
+      <a href="#tipos" class="hero-button">Explorar elementos</a>
+    </div>
+  </header>
+
+  <main id="tipos">
+    <div class="section-title">
+      <h2>Tipos Pokémon</h2>
+      <p>Conheça as forças e fraquezas de cada elemento.</p>
+    </div>
+
+    <div class="controls">
+      <input
+        type="text"
+        id="search"
+        class="search"
+        placeholder="Pesquisar tipo Pokémon..."
+      />
+
+      <select id="filter" class="filter">
+        <option value="todos">Todos os tipos</option>
+        <option value="ofensivo">Vantagens ofensivas</option>
+        <option value="defensivo">Fraquezas defensivas</option>
+      </select>
+    </div>
+
+    <section id="typesGrid" class="types-grid"></section>
+  </main>
+
+  <footer>
+    <p>© 2025 <span>Elements Pokémon</span> — Guia informativo para treinadores.</p>
+  </footer>
+
+  <script>
+    const tipos = [
+      {
+        nome: "Normal",
+        icone: "◉",
+        cor: "#A8A77A",
+        vantagens: "Não possui vantagens ofensivas específicas.",
+        desvantagens: "É fraco contra Lutador e não causa dano em Pokémon Fantasma."
+      },
+      {
+        nome: "Fogo",
+        icone: "🔥",
+        cor: "#EE8130",
+        vantagens: "Forte contra Grama, Gelo, Inseto e Aço.",
+        desvantagens: "É fraco contra Água, Terra e Rocha."
+      },
+      {
+        nome: "Água",
+        icone: "💧",
+        cor: "#6390F0",
+        vantagens: "Forte contra Fogo, Terra e Rocha.",
+        desvantagens: "É fraco contra Elétrico e Grama."
+      },
+      {
+        nome: "Elétrico",
+        icone: "⚡",
+        cor: "#F7D02C",
+        vantagens: "Forte contra Água e Voador.",
+        desvantagens: "É fraco contra Terra e não afeta Pokémon do tipo Terra."
+      },
+      {
+        nome: "Grama",
+        icone: "🌿",
+        cor: "#7AC74C",
+        vantagens: "Forte contra Água, Terra e Rocha.",
+        desvantagens: "É fraco contra Fogo, Gelo, Veneno, Voador e Inseto."
+      },
+      {
+        nome: "Gelo",
+        icone: "❄️",
+        cor: "#96D9D6",
+        vantagens: "Forte contra Grama, Terra, Voador e Dragão.",
+        desvantagens: "É fraco contra Fogo, Lutador, Rocha e Aço."
+      },
+      {
+        nome: "Lutador",
+        icone: "🥊",
+        cor: "#C22E28",
+        vantagens: "Forte contra Normal, Gelo, Rocha, Sombrio e Aço.",
+        desvantagens: "É fraco contra Voador, Psíquico e Fada."
+      },
+      {
+        nome: "Veneno",
+        icone: "☠️",
+        cor: "#A33EA1",
+        vantagens: "Forte contra Grama e Fada.",
+        desvantagens: "É fraco contra Terra e Psíquico e não afeta Aço."
+      },
+      {
+        nome: "Terra",
+        icone: "⛰️",
+        cor: "#E2BF65",
+        vantagens: "Forte contra Fogo, Elétrico, Veneno, Rocha e Aço.",
+        desvantagens: "É fraco contra Água, Grama e Gelo e não afeta Voador."
+      },
+      {
+        nome: "Voador",
+        icone: "🪽",
+        cor: "#A98FF3",
+        vantagens: "Forte contra Grama, Lutador e Inseto.",
+        desvantagens: "É fraco contra Elétrico, Gelo e Rocha."
+      },
+      {
+        nome: "Psíquico",
+        icone: "🔮",
+        cor: "#F95587",
+        vantagens: "Forte contra Lutador e Veneno.",
+        desvantagens: "É fraco contra Inseto, Fantasma e Sombrio."
+      },
+      {
+        nome: "Inseto",
+        icone: "🐛",
+        cor: "#A6B91A",
+        vantagens: "Forte contra Grama, Psíquico e Sombrio.",
+        desvantagens: "É fraco contra Fogo, Voador e Rocha."
+      },
+      {
+        nome: "Rocha",
+        icone: "🪨",
+        cor: "#B6A136",
+        vantagens: "Forte contra Fogo, Gelo, Voador e Inseto.",
+        desvantagens: "É fraco contra Água, Grama, Lutador, Terra e Aço."
+      },
+      {
+        nome: "Fantasma",
+        icone: "👻",
+        cor: "#735797",
+        vantagens: "Forte contra Psíquico e Fantasma.",
+        desvantagens: "É fraco contra Fantasma e Sombrio e não afeta Normal."
+      },
+      {
+        nome: "Dragão",
+        icone: "🐉",
+        cor: "#6F35FC",
+        vantagens: "Forte contra outros Pokémon do tipo Dragão.",
+        desvantagens: "É fraco contra Gelo, Dragão e Fada e não afeta Fada."
+      },
+      {
+        nome: "Sombrio",
+        icone: "🌑",
+        cor: "#705746",
+        vantagens: "Forte contra Fantasma e Psíquico.",
+        desvantagens: "É fraco contra Lutador, Inseto e Fada."
+      },
+      {
+        nome: "Aço",
+        icone: "⚙️",
+        cor: "#B7B7CE",
+        vantagens: "Forte contra Gelo, Rocha e Fada.",
+        desvantagens: "É fraco contra Fogo, Lutador e Terra."
+      },
+      {
+        nome: "Fada",
+        icone: "✨",
+        cor: "#D685AD",
+        vantagens: "Forte contra Lutador, Dragão e Sombrio.",
+        desvantagens: "É fraco contra Veneno e Aço e é imune a Dragão."
+      }
+    ];
+
+    const typesGrid = document.getElementById("typesGrid");
+    const searchInput = document.getElementById("search");
+    const filterSelect = document.getElementById("filter");
+
+    function criarCard(tipo) {
+      return `
+        <article class="type-card" style="--type-color: ${tipo.cor}">
+          <div class="type-header">
+            <div class="type-icon">${tipo.icone}</div>
+
+            <div>
+              <h3>${tipo.nome}</h3>
+              <small>Elemento Pokémon</small>
+            </div>
+          </div>
+
+          <div class="info">
+            <h4>Vantagens</h4>
+            <p class="advantages">${tipo.vantagens}</p>
+          </div>
+
+          <div class="info">
+            <h4>Desvantagens</h4>
+            <p class="disadvantages">${tipo.desvantagens}</p>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderizarTipos() {
+      const pesquisa = searchInput.value.toLowerCase();
+      const filtro = filterSelect.value;
+
+      const resultados = tipos.filter(tipo => {
+        const correspondePesquisa =
+          tipo.nome.toLowerCase().includes(pesquisa);
+
+        let correspondeFiltro = true;
+
+        if (filtro === "ofensivo") {
+          correspondeFiltro = tipo.vantagens.length > 0;
+        }
+
+        if (filtro === "defensivo") {
+          correspondeFiltro = tipo.desvantagens.length > 0;
+        }
+
+        return correspondePesquisa && correspondeFiltro;
+      });
+
+      if (resultados.length === 0) {
+        typesGrid.innerHTML = `
+          <div class="empty">
+            Nenhum elemento foi encontrado.
+          </div>
+        `;
+        return;
+      }
+
+      typesGrid.innerHTML = resultados.map(criarCard).join("");
+    }
+
+    searchInput.addEventListener("input", renderizarTipos);
+    filterSelect.addEventListener("change", renderizarTipos);
+
+    renderizarTipos();
+  </script>
+</body>
+</html>
